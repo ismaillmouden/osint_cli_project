@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osint-cli"
+version = "1.0.0"
+description = "Production-grade local OSINT CLI for news claim verification, source tracing, domain intel, and media forensics"
+authors = [{ name = "Senior Cybersecurity Engineer" }]
+requires-python = ">=3.11"
+dependencies = [
+    "typer[all]>=0.9.0",
+    "httpx>=0.27.0",
+    "playwright>=1.40.0",
+    "beautifulsoup4>=4.12.0",
+    "spacy>=3.7.0",
+    "networkx>=3.2.0",
+    "pillow>=10.0.0",
+    "imagehash>=4.3.0",
+    "python-whois>=0.9.0",
+    "dnspython>=2.6.0",
+    "structlog>=24.0.0",
+    "pydantic>=2.5.0",
+    "rich>=13.0.0",
+    "dateparser>=1.2.0",
+    "snscrape>=0.7.0",  # Note: deprecated but still functional for basic public searches in 2026; rate-limited
+]
+
+[project.scripts]
+osint = "osint_cli.main:app"
+
+[project.optional-dependencies]
+dev = ["pytest", "black", "mypy"]
